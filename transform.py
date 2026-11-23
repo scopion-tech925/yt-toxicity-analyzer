@@ -37,7 +37,7 @@ def clean_text(s: str) -> str:
 TOPIC_KEYWORDS = {
     "tech":            ["iphone", "apple", "samsung", "android", "macbook", "app",
                          " ai ", "robot", "gadget", "tech", "camera", "phone",
-                         "laptop", "unbox", "headphone"],
+                         "laptop", "unbox", "headphone", "tesla", "google", "pixel", "xiaomi", "galaxy", "unboxing"],
     "gaming":          ["minecraft", "fortnite", "gaming", "game", "gta",
                          "speedrun", "among us", "squid game"],
     "money":           ["$", "money", "cash", "bitcoin", "crypto", "lottery",
@@ -84,9 +84,9 @@ def infer_topic(title) -> str:
     for topic, rx in _TOPIC_RES.items():
         if rx.search(t):
             return topic
-    # 3) fallback: most frequent meaningful word (deterministic tie-break: first seen)
-    words = [w for w in re.findall(r"[a-z']{4,}", t) if w not in STOPWORDS]
-    return Counter(words).most_common(1)[0][0] if words else "general"
+            # 3) fallback: no keyword matched
+    return "other"
+    
 
 
 def run(raw_path: str = config.RAW_PATH) -> pd.DataFrame:

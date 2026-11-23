@@ -48,6 +48,7 @@ COMMENT_COLS = ["comment_id", "video_id", "author", "text", "text_clean",
 
 
 def run(df: pd.DataFrame):
+    df = df.drop(columns=["author"], errors="ignore")
     os.makedirs(config.DATA_DIR, exist_ok=True)
 
     # ---- CSV ----
