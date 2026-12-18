@@ -7,8 +7,9 @@ import os
 API_KEY = os.getenv("YOUTUBE_API_KEY", "")
 
 # Either a list of video IDs, or channel handles (@name) / channel IDs to pull videos from.
-VIDEO_IDS = ["dQw4w9WgXcQ"]                      # example
-CHANNELS  = ["@mkbhd", "@MrBeast"]               # example; leave empty to skip
+VIDEO_IDS = []                   # example
+CHANNELS = ["@mkbhd", "@MrBeast", "@PewDiePie", "@Asmongold",
+            "@BBCNews", "@AlJazeeraEnglish", "@ESPN", "@Veritasium"]             # example; leave empty to skip
 
 MAX_COMMENTS_PER_VIDEO = 500                     # safety cap per video
 MAX_VIDEOS_PER_CHANNEL = 25                      # most recent N videos per channel
