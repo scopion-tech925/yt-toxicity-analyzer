@@ -11,7 +11,7 @@ import config
 
 def get_youtube():
     if not config.API_KEY:
-        raise RuntimeError("Set the YOUTUBE_API_KEY environment variable")
+        raise RuntimeError("Set YOUTUBE_API_KEY in a .env file (see .env.example) or as an environment variable")
     return build("youtube", "v3", developerKey=config.API_KEY)
 
 

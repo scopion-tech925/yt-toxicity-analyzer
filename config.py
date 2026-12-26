@@ -1,10 +1,29 @@
-"""Central configuration for the YouTube Comment Toxicity Analyzer."""
+"""Central configuration for the YouTube Comment Toxicity Analyzer.
+
+Secrets and switches are loaded and type-checked with pydantic-settings:
+  1. real environment variables win, otherwise
+  2. values come from a local `.env` file (copy `.env.example` to `.env`).
+`.env` is git-ignored, so the API key never reaches GitHub.
+"""
 import os
+from pathlib import Path
+from typing import Literal
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=Path(__file__).with_name(".env"), env_file_encoding="utf-8", extra="ignore")
+
+    youtube_api_key: str = ""                                   # env var: YOUTUBE_API_KEY
+    toxicity_backend: Literal["lexicon", "transformer"] = "lexicon"   # env var: TOXICITY_BACKEND
+
+
+_settings = Settings()
 
 # --- YouTube Data API ---
-# Never hard-code keys. Set it in your shell:  export YOUTUBE_API_KEY="..."
-# (Windows PowerShell:  $env:YOUTUBE_API_KEY="...")
-API_KEY = os.getenv("YOUTUBE_API_KEY", "")
+API_KEY = _settings.youtube_api_key.strip()
 
 # Either a list of video IDs, or channel handles (@name) / channel IDs to pull videos from.
 VIDEO_IDS = []                   # example
@@ -23,5 +42,5 @@ REPORT_DIR = os.path.join(DATA_DIR, "reports")
 
 # --- Toxicity model ---
 # "lexicon" (offline, zero deps) or "transformer" (detoxify, needs torch)
-TOXICITY_BACKEND = os.getenv("TOXICITY_BACKEND", "lexicon")
+TOXICITY_BACKEND = _settings.toxicity_backend
 TOXIC_THRESHOLD  = 0.5
